@@ -22,19 +22,55 @@ def from_scholar():
         })
     return out
 
+HEADERS = {"User-Agent": "Mozilla/5.0 (publication-list updater; +https://github.com/aliyutankoali)"}
+
+def get(url):
+    import time
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            return urllib.request.urlopen(req, timeout=60).read()
+        except Exception as e:
+            print("Fetch failed (%s): %s" % (url, e))
+            time.sleep(5 * (attempt + 1))
+    raise RuntimeError("could not fetch " + url)
+
+def clean_name(n):
+    return n.rsplit(" ", 1)[0] if n[-4:].isdigit() else n
+
 def from_dblp():
-    xml = urllib.request.urlopen(f"https://dblp.org/pid/{DBLP_PID}.xml", timeout=60).read()
+    raw = get(f"https://dblp.org/pid/{DBLP_PID}.xml")
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        print("DBLP did not return XML, first bytes:", raw[:200])
+        return from_dblp_search()
     out = []
-    for r in ET.fromstring(xml).iter("r"):
+    for r in root.iter("r"):
         for n in r:
             g = lambda t: (n.findtext(t) or "").rstrip(".")
             venue = g("booktitle") or g("journal") or "Publication"
             out.append({
                 "title": g("title"), "year": int(g("year") or 0),
-                "authors": [a.text.rsplit(" ", 1)[0] if a.text[-4:].isdigit() else a.text for a in n.iter("author")],
+                "authors": [clean_name(a.text) for a in n.iter("author")],
                 "venue": "arXiv preprint" if venue == "CoRR" else venue,
                 "link": g("ee"),
             })
+    return out
+
+def from_dblp_search():
+    data = json.loads(get("https://dblp.org/search/publ/api?q=author:Aliyu_Tanko_Ali:&format=json&h=1000"))
+    arr = lambda x: [] if x is None else x if isinstance(x, list) else [x]
+    out = []
+    for h in data["result"]["hits"].get("hit", []):
+        i = h["info"]
+        venue = ", ".join(arr(i.get("venue"))) or "Publication"
+        out.append({
+            "title": i.get("title", "").rstrip("."), "year": int(i.get("year", 0)),
+            "authors": [clean_name(a["text"]) for a in arr(i.get("authors", {}).get("author"))],
+            "venue": "arXiv preprint" if venue == "CoRR" else venue,
+            "link": i.get("ee", ""),
+        })
     return out
 
 try:
