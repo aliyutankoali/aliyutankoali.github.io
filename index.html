@@ -7,193 +7,238 @@
 <meta name="description" content="Formal methods, security and attack trees, energy informatics and multi-agent simulation.">
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <style>
-:root{--bg:#f4f6f7;--card:#fff;--ink:#16222c;--mut:#5b6b78;--ac:#0f6b6b;--ac-soft:#e1f0f0;--line:#dde3e8}
-@media (prefers-color-scheme:dark){:root{--bg:#0f161c;--card:#172029;--ink:#e6edf2;--mut:#93a4b1;--ac:#5cc4c0;--ac-soft:#1b3235;--line:#26323d}}
+:root{--bg:#f5f7f8;--card:#fff;--ink:#14202b;--mut:#586774;--ac:#0b6464;--ac-soft:#e0f0ef;--line:#e1e6ea;
+ --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e151b;--card:#151e26;--ink:#e7eef3;--mut:#94a5b2;--ac:#63c9c4;--ac-soft:#1a3236;--line:#25313b}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans)}
 a{color:var(--ac)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.wrap{max-width:1060px;margin:0 auto;padding:2rem 1.25rem;display:grid;grid-template-columns:260px 1fr;gap:2.5rem;align-items:start}
-aside{position:sticky;top:2rem}
-aside img,.ph{width:200px;height:200px;border-radius:18px;object-fit:cover;display:block;background:var(--ac-soft)}
-.ph{display:none;align-items:center;justify-content:center;font:700 3rem Georgia,serif;color:var(--ac)}
-h1{font:700 1.7rem/1.2 Georgia,serif;margin:1.1rem 0 .3rem}
-.role{margin:0;color:var(--mut);font-size:.95rem}
-.links{list-style:none;padding:0;margin:1.1rem 0 0;font-size:.95rem}
-.links li{margin:.3rem 0}
-nav{display:flex;flex-wrap:wrap;gap:.25rem;border-bottom:1px solid var(--line);margin-bottom:1.5rem}
-nav button{background:none;border:0;border-bottom:2px solid transparent;padding:.55rem .85rem;font:inherit;font-weight:500;color:var(--mut);cursor:pointer;margin-bottom:-1px}
-nav button:hover{color:var(--ink)}
-nav button[aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac)}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:0 auto;padding:.6rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font:700 1.15rem var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:.2rem;overflow-x:auto}
+nav button{background:none;border:0;border-radius:8px;padding:.45rem .8rem;font:inherit;font-size:.95rem;font-weight:500;color:var(--mut);cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--ink);background:var(--ac-soft)}
+nav button[aria-current=page]{color:var(--ac);background:var(--ac-soft);font-weight:600}
+
+main{max-width:980px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
 .tab{display:none}.tab.on{display:block}
-.md h2{font:700 1.4rem Georgia,serif;margin:0 0 .8rem}
-.md h3{font:700 1.15rem Georgia,serif;margin:2rem 0 .6rem;padding-top:1.2rem;border-top:1px solid var(--line)}
-.md h3:first-child{border:0;padding:0;margin-top:0}
-.md p{margin:.2rem 0 .9rem;max-width:68ch}
-.md ul{padding-left:1.2rem;margin:.3rem 0 1rem}.md li{margin:.4rem 0;max-width:72ch}
+.ptitle{font:700 2rem/1.2 var(--serif);margin:0 0 1.5rem}
+.narrow{max-width:760px}
+
+/* home hero */
+.hero{display:grid;grid-template-columns:230px 1fr;gap:2.5rem;align-items:center;margin-bottom:3rem}
+.hero img,.ph{width:230px;height:230px;border-radius:20px;object-fit:cover;display:block;background:var(--ac-soft)}
+.ph{display:none;align-items:center;justify-content:center;font:700 3.5rem var(--serif);color:var(--ac)}
+.hero h1{font:700 2.6rem/1.1 var(--serif);margin:0 0 .5rem;letter-spacing:-.01em}
+.role{margin:0 0 1.2rem;color:var(--mut)}
+.hero .md p{font-size:1.06rem;margin:0 0 .9rem;max-width:62ch}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.btns a{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.35rem .85rem;font-size:.92rem;font-weight:500;text-decoration:none;color:var(--ink)}
+.btns a:hover{border-color:var(--ac);color:var(--ac)}
+
+/* panels and cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start}
+.grid2>:last-child:nth-child(odd){grid-column:1/-1}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.5rem}
+.panel h3{font:700 1.2rem var(--serif);margin:0 0 .8rem}
+.panel>:last-child{margin-bottom:0}
+.lead{font-size:1.06rem;max-width:68ch;margin:0 0 1.6rem}
+
+/* markdown content */
+.md p{margin:0 0 .9rem}
+.md ul{list-style:none;padding:0;margin:0 0 1rem}
+.md li{margin:0 0 .75rem;padding-left:1rem;border-left:2px solid var(--line)}
 .md li.hid{display:none}
-.more{background:none;border:1px solid var(--line);color:var(--ac);border-radius:6px;padding:.3rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}
+.md h3{font:700 1.2rem var(--serif);margin:2rem 0 .7rem}
+.md h3:first-child{margin-top:0}
+.md code{font-size:.9em;background:var(--ac-soft);padding:.1rem .35rem;border-radius:4px}
+.more{background:none;border:1px solid var(--line);color:var(--ac);border-radius:8px;padding:.3rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}
 .more:hover{background:var(--ac-soft)}
-.pub{margin:0 0 1rem;max-width:72ch}
-.pub .t{font-weight:600;display:block}
-.pub .a{color:var(--mut);font-size:.92rem}.pub .a b{color:var(--ink);font-weight:600}
-.pub .v{font-size:.92rem;color:var(--mut)}
-.yr{font:700 1.05rem Georgia,serif;margin:1.8rem 0 .7rem;padding-top:1rem;border-top:1px solid var(--line)}
+
+/* publications */
+.yrow{display:grid;grid-template-columns:70px 1fr;gap:1rem;padding:1.2rem 0;border-top:1px solid var(--line)}
+.yrow:first-child{border-top:0;padding-top:0}
+.yr{font:700 1.2rem var(--serif);color:var(--ac)}
+.pub{margin:0 0 1.1rem}.pub:last-child{margin:0}
+.pub .t{font-weight:600;display:block;line-height:1.4}
+.pub .a{color:var(--mut);font-size:.92rem;display:block}.pub .a b{color:var(--ink);font-weight:600}
+.pub .v{font-size:.9rem;font-style:italic;color:var(--mut)}
 .note{color:var(--mut);font-size:.92rem}
-@media(max-width:780px){.wrap{grid-template-columns:1fr;gap:1.5rem}aside{position:static;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}aside img,.ph{width:140px;height:140px}h1{margin-top:0}}
+footer{max-width:980px;margin:0 auto;padding:1.5rem 1.25rem;border-top:1px solid var(--line);color:var(--mut);font-size:.88rem}
+
+@media(max-width:760px){
+ .bar{flex-direction:column;align-items:flex-start;gap:.3rem}
+ .hero{grid-template-columns:1fr;gap:1.5rem}.hero img,.ph{width:180px;height:180px}.hero h1{font-size:2.1rem}
+ .grid2{grid-template-columns:1fr}
+ .yrow{grid-template-columns:1fr;gap:.4rem}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <aside>
-    <img src="profile.jpg" alt="Portrait of Aliyu Tanko Ali" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-    <div class="ph" aria-hidden="true">AA</div>
-    <div>
-      <h1>Aliyu Tanko Ali</h1>
-      <p class="role">Postdoctoral Researcher<br>Institute for Software Engineering and Programming Languages<br>University of Lübeck, Germany</p>
-      <ul class="links">
-        <li><a href="mailto:aliyutnk@gmail.com">aliyutnk@gmail.com</a></li>
-        <li><a href="https://dblp.org/pid/260/5694.html" target="_blank" rel="noopener">DBLP</a></li>
-        <li><a href="https://scholar.google.com/citations?user=p_cA6t0AAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
-      </ul>
-    </div>
-  </aside>
+<header>
+  <div class="bar">
+    <a class="brand" href="#home">Aliyu Tanko Ali</a>
+    <nav id="nav" aria-label="Sections"></nav>
+  </div>
+</header>
 
-  <main>
-    <nav role="tablist" aria-label="Sections" id="nav"></nav>
-    <div id="tabs"></div>
-  </main>
-</div>
+<main id="tabs">
+  <section class="tab" id="tab-home">
+    <div class="hero">
+      <div>
+        <img src="profile.jpg" alt="Portrait of Aliyu Tanko Ali" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="ph" aria-hidden="true">AA</div>
+      </div>
+      <div>
+        <h1>Aliyu Tanko Ali</h1>
+        <p class="role">Postdoctoral Researcher · Institute for Software Engineering and Programming Languages · University of Lübeck</p>
+        <div id="bio" class="md"></div>
+        <div class="btns">
+          <a href="mailto:aliyutnk@gmail.com">Email</a>
+          <a href="https://scholar.google.com/citations?user=p_cA6t0AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://dblp.org/pid/260/5694.html" target="_blank" rel="noopener">DBLP</a>
+        </div>
+      </div>
+    </div>
+    <div id="homePanels" class="grid2 md"></div>
+  </section>
+  <section class="tab" id="tab-research"></section>
+  <section class="tab" id="tab-projects"></section>
+  <section class="tab" id="tab-teaching"></section>
+  <section class="tab" id="tab-service"></section>
+  <section class="tab" id="tab-publications"></section>
+</main>
+<footer>© <span id="yr"></span> Aliyu Tanko Ali · University of Lübeck</footer>
 
 <script>
-const TABS = [
-  ['home','Home'],['research','Research'],['projects','Projects'],
-  ['teaching','Teaching'],['service','Service'],['publications','Publications']
-];
-const ME = 'Aliyu Tanko Ali';
-const NEWS_VISIBLE = 3;      // news items shown before "Show older"
-const RECENT_COUNT = 5;      // papers on the Home tab
-const DBLP_PID = '260/5694';
+const TABS = [['home','Home'],['research','Research'],['projects','Projects'],
+              ['teaching','Teaching'],['service','Service'],['publications','Publications']];
+const ME = 'Aliyu Tanko Ali', NEWS_VISIBLE = 3, DBLP_PID = '260/5694';
+document.getElementById('yr').textContent = new Date().getFullYear();
 
-const nav = document.getElementById('nav'), tabs = document.getElementById('tabs');
+const nav = document.getElementById('nav');
 TABS.forEach(([id,label]) => {
   const b = document.createElement('button');
-  b.textContent = label; b.dataset.id = id; b.role = 'tab';
+  b.textContent = label; b.dataset.id = id;
   b.onclick = () => { location.hash = id; };
   nav.appendChild(b);
-  const d = document.createElement('section');
-  d.id = 'tab-' + id; d.className = 'tab md';
-  tabs.appendChild(d);
 });
-
 function show() {
   let id = location.hash.slice(1);
   if (!TABS.some(t => t[0] === id)) id = 'home';
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 'tab-' + id));
-  nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === id));
+  nav.querySelectorAll('button').forEach(b => {
+    if (b.dataset.id === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
 }
 addEventListener('hashchange', show);
 
 /* ---------- content.md ---------- */
-// Each "## Heading" in content.md fills the tab with the same name.
+// Splits rendered markdown into an intro (before the first ###) and ### groups.
+function groups(html) {
+  const box = document.createElement('div'); box.innerHTML = html;
+  const intro = [], secs = []; let cur = null;
+  [...box.childNodes].forEach(n => {
+    if (n.nodeName === 'H3') { cur = {title: n.textContent, nodes: []}; secs.push(cur); }
+    else (cur ? cur.nodes : intro).push(n);
+  });
+  return {intro, secs};
+}
+function panel(s) {
+  const el = document.createElement('section'); el.className = 'panel';
+  const h = document.createElement('h3'); h.textContent = s.title; el.appendChild(h);
+  s.nodes.forEach(n => el.appendChild(n));
+  if (/news/i.test(s.title)) collapse(el);
+  return el;
+}
+// Shows only the newest news items; older ones are folded behind a button.
+function collapse(el) {
+  const ul = el.querySelector('ul'); if (!ul) return;
+  const items = [...ul.children]; if (items.length <= NEWS_VISIBLE) return;
+  const older = items.slice(NEWS_VISIBLE); older.forEach(li => li.classList.add('hid'));
+  const btn = document.createElement('button'); btn.className = 'more';
+  let open = false;
+  const label = () => btn.textContent = open ? 'Show fewer' : `Show older (${older.length})`;
+  label();
+  btn.setAttribute('aria-expanded', 'false');
+  btn.onclick = () => { open = !open; btn.setAttribute('aria-expanded', open); older.forEach(li => li.classList.toggle('hid', !open)); label(); };
+  ul.after(btn);
+}
+const titleOf = id => TABS.find(t => t[0] === id)[1];
+
 function render(md) {
-  const parts = md.split(/^##\s+/m).slice(1);
-  parts.forEach(p => {
-    const nl = p.indexOf('\n');
-    const id = p.slice(0, nl).trim().toLowerCase();
-    const el = document.getElementById('tab-' + id);
-    if (el) el.innerHTML = marked.parse(p.slice(nl + 1));
-  });
-  collapseNews();
-}
-
-// Any list under a "News" heading shows only the newest items; the rest are folded away.
-function collapseNews() {
-  document.querySelectorAll('.md h3').forEach(h => {
-    if (!/news/i.test(h.textContent)) return;
-    const ul = h.nextElementSibling;
-    if (!ul || ul.tagName !== 'UL') return;
-    const items = [...ul.children];
-    if (items.length <= NEWS_VISIBLE) return;
-    items.slice(NEWS_VISIBLE).forEach(li => li.classList.add('hid'));
-    const btn = document.createElement('button');
-    btn.className = 'more'; btn.setAttribute('aria-expanded', 'false');
-    const label = () => btn.textContent = btn.getAttribute('aria-expanded') === 'true'
-      ? 'Show fewer' : `Show older (${items.length - NEWS_VISIBLE})`;
-    label();
-    btn.onclick = () => {
-      const open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', open);
-      items.slice(NEWS_VISIBLE).forEach(li => li.classList.toggle('hid', !open));
-      label();
-    };
-    ul.after(btn);
+  md.split(/^##\s+/m).slice(1).forEach(part => {
+    const nl = part.indexOf('\n');
+    const id = part.slice(0, nl).trim().toLowerCase();
+    const body = part.slice(nl + 1), tab = document.getElementById('tab-' + id);
+    if (!tab) return;
+    if (id === 'home') {
+      const g = groups(marked.parse(body));
+      const bio = document.getElementById('bio'); bio.replaceChildren(...g.intro);
+      document.getElementById('homePanels').replaceChildren(...g.secs.map(panel));
+    } else if (id === 'research') {
+      const g = groups(marked.parse(body));
+      tab.innerHTML = `<h2 class="ptitle">${titleOf(id)}</h2>`;
+      const lead = document.createElement('div'); lead.className = 'lead md'; lead.append(...g.intro); tab.appendChild(lead);
+      const grid = document.createElement('div'); grid.className = 'grid2 md'; grid.append(...g.secs.map(panel)); tab.appendChild(grid);
+    } else {
+      tab.innerHTML = `<div class="narrow"><h2 class="ptitle">${titleOf(id)}</h2><div class="md">${marked.parse(body)}</div></div>`;
+    }
   });
 }
 
-/* ---------- DBLP ---------- */
+/* ---------- publications ---------- */
 function pubHTML(p) {
   const authors = p.authors.map(a => a === ME ? `<b>${a}</b>` : a).join(', ');
   const title = p.link ? `<a class="t" href="${p.link}" target="_blank" rel="noopener">${p.title}</a>` : `<span class="t">${p.title}</span>`;
-  return `<div class="pub">${title}<span class="a">${authors}</span><br><span class="v">${p.venue}, ${p.year}</span></div>`;
+  return `<div class="pub">${title}<span class="a">${authors}</span><span class="v">${p.venue}</span></div>`;
 }
-
 async function loadPubs() {
-  const all = document.getElementById('tab-publications');
-  const home = document.getElementById('tab-home');
-  const recent = document.createElement('div');
-  const news = [...home.querySelectorAll('h3')].find(h => /news/i.test(h.textContent));
-  news ? news.before(recent) : home.appendChild(recent);
-  const list = document.createElement('div');
-  all.appendChild(list);
+  const tab = document.getElementById('tab-publications');
+  const head = '<h2 class="ptitle">Publications</h2>';
+  tab.innerHTML = head + '<p class="note">Loading…</p>';
+  const dblpLink = `<a href="https://dblp.org/pid/${DBLP_PID}.html" target="_blank" rel="noopener">DBLP</a>`;
   try {
     let pubs = null;
     try { const r = await fetch('publications.json?v=' + Date.now()); if (r.ok) pubs = await r.json(); } catch (e) {}
-    if (!pubs || !pubs.length) {   // no publications.json yet: fall back to live DBLP
-    const res = await fetch(`https://dblp.org/search/publ/api?q=${encodeURIComponent('author:' + ME.replace(/ /g, '_') + ':')}&format=json&h=1000`);
-    if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
-    let hits = (data.result?.hits?.hit || []).map(h => h.info);
-    const arr = x => x == null ? [] : Array.isArray(x) ? x : [x];
-    // keep only entries whose author record carries our DBLP id (avoids namesakes)
-    const mine = hits.filter(i => arr(i.authors?.author).some(a => a['@pid'] === DBLP_PID));
-    if (mine.length) hits = mine;
-    pubs = hits.map(i => {
-      const venue = arr(i.venue).join(', ') || 'Publication';
-      return {
+    if (!pubs || !pubs.length) {   // no publications.json: try live DBLP
+      const res = await fetch(`https://dblp.org/search/publ/api?q=${encodeURIComponent('author:' + ME.replace(/ /g, '_') + ':')}&format=json&h=1000`);
+      if (!res.ok) throw new Error(res.status);
+      const arr = x => x == null ? [] : Array.isArray(x) ? x : [x];
+      let hits = ((await res.json()).result?.hits?.hit || []).map(h => h.info);
+      const mine = hits.filter(i => arr(i.authors?.author).some(a => a['@pid'] === DBLP_PID));
+      if (mine.length) hits = mine;
+      pubs = hits.map(i => ({
         title: (i.title || '').replace(/\.$/, ''), year: +i.year,
         authors: arr(i.authors?.author).map(a => (a.text || a).replace(/\s\d{4}$/, '')),
-        venue: venue === 'CoRR' ? 'arXiv preprint' : venue,
-        link: i.ee || i.url || ''
-      };
-    }).filter(p => p.title).sort((a, b) => b.year - a.year);
+        venue: arr(i.venue).join(', ') === 'CoRR' ? 'arXiv preprint' : arr(i.venue).join(', '), link: i.ee || i.url || ''
+      })).sort((a, b) => b.year - a.year);
     }
     if (!pubs.length) throw new Error('empty');
-
-    recent.innerHTML = '<h3>Recent publications</h3>' + pubs.slice(0, RECENT_COUNT).map(pubHTML).join('')
-      + '<p><a href="#publications">All publications</a></p>';
-
-    let year = null, html = '';
-    pubs.forEach(p => {
-      if (p.year !== year) { year = p.year; html += `<h3 class="yr">${year}</h3>`; }
-      html += pubHTML(p);
-    });
-    list.innerHTML = html + `<p class="note">Updated automatically from Google Scholar and <a href="https://dblp.org/pid/${DBLP_PID}.html" target="_blank" rel="noopener">DBLP</a>.</p>`;
+    const byYear = new Map();
+    pubs.forEach(p => { if (!byYear.has(p.year)) byYear.set(p.year, []); byYear.get(p.year).push(p); });
+    tab.innerHTML = head + [...byYear].map(([y, list]) =>
+      `<div class="yrow"><div class="yr">${y}</div><div>${list.map(pubHTML).join('')}</div></div>`).join('')
+      + `<p class="note">Full list on ${dblpLink} and Google Scholar.</p>`;
   } catch (e) {
-    const msg = `<p class="note">The publication list could not be loaded. See <a href="https://dblp.org/pid/${DBLP_PID}.html" target="_blank" rel="noopener">DBLP</a>.</p>`;
-    recent.innerHTML = '<h3>Recent publications</h3>' + msg;
-    list.innerHTML = msg;
+    tab.innerHTML = head + `<p class="note">The publication list could not be loaded. See ${dblpLink}.</p>`;
   }
 }
 
 /* ---------- start ---------- */
 show();
+loadPubs();
 fetch('content.md?v=' + Date.now())
   .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
   .then(render)
-  .catch(() => { document.getElementById('tab-home').innerHTML =
-    '<p class="note">content.md could not be loaded. Serve the folder over HTTP (for example <code>python3 -m http.server</code>) or deploy to GitHub Pages; opening index.html directly from disk blocks the file.</p>'; })
-  .finally(loadPubs);
+  .catch(() => { document.getElementById('bio').innerHTML =
+    '<p class="note">content.md could not be loaded. Serve the folder over HTTP (for example <code>python3 -m http.server</code>) or deploy to GitHub Pages.</p>'; });
 </script>
 </body>
 </html>
