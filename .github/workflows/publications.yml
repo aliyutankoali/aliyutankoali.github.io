@@ -1,6 +1,6 @@
 name: Update publications
 on:
-  schedule: [{cron: "0 5 * * 1"}]   # every Monday
+  schedule: [{cron: "0 5 1 */5 *"}]   # every Monday
   workflow_dispatch:                 # also lets you run it by hand
 permissions:
   contents: write
