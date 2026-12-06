@@ -1,0 +1,252 @@
+[
+ {
+  "title": "Towards Model-based Run-time Cybersecurity: On Control-Flow Anomaly Detection, Attack Identification, and Hardware Monitoring",
+  "year": 2026,
+  "authors": [
+   "Martin Sachenbacher",
+   "Martin Leucker",
+   "Alexander Weiss",
+   "Aliyu Tanko Ali"
+  ],
+  "venue": "arXiv preprint arXiv:2608.11802",
+  "link": ""
+ },
+ {
+  "title": "Accelerating Multiagent Simulations via Abstraction",
+  "year": 2026,
+  "authors": [
+   "Timon Dohnke",
+   "Patrick Pfau",
+   "Christian Hyttrek",
+   "Tobias Groth",
+   "Edgar Baake",
+   "Aliyu Tanko Ali",
+   "Stefan Fischer",
+   "Nele Russwinkel",
+   "Martin Leucker"
+  ],
+  "venue": "PAAMS 2026",
+  "link": ""
+ },
+ {
+  "title": "An Extended Simulation-Based Analysis of Car-Sharing Electrification in Schleswig-Holstein, Germany",
+  "year": 2026,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Andreas Schuldei",
+   "Martin Sachenbacher",
+   "Martin Leucker"
+  ],
+  "venue": "Automation 7(2), 56",
+  "link": ""
+ },
+ {
+  "title": "Graph Reduction to Attack Trees for (Unobservable) Target Analysis",
+  "year": 2025,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Leonard Chidiebere Eze",
+   "Damas Gruska",
+   "Martin Leucker"
+  ],
+  "venue": "NordSec 2025",
+  "link": ""
+ },
+ {
+  "title": "Supervised Attack Trees",
+  "year": 2025,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Damas Gruska",
+   "Martin Leucker"
+  ],
+  "venue": "SecITC 2025",
+  "link": ""
+ },
+ {
+  "title": "Using Attack Trees for Security Education and Training: Simplifying Threat Analysis",
+  "year": 2025,
+  "authors": [
+   "Damas Gruska",
+   "Aliyu Tanko Ali",
+   "Martin Leucker"
+  ],
+  "venue": "IFIP WISE 2025",
+  "link": ""
+ },
+ {
+  "title": "Diagnosability of Attack Trees",
+  "year": 2025,
+  "authors": [
+   "Damas Gruska",
+   "Aliyu Tanko Ali",
+   "Martin Leucker"
+  ],
+  "venue": "International Conference in Cybersecurity 2025",
+  "link": ""
+ },
+ {
+  "title": "Cognitive Modeling of Agents: Integrating Emotions, Goals, Needs, and Decision-Making",
+  "year": 2025,
+  "authors": [
+   "Mohammad Khodaygani",
+   "Aliyu Tanko Ali",
+   "Timon Dohnke",
+   "Tobias Groth",
+   "Edgar Baake",
+   "Martin Leucker",
+   "Nele Russwinkel"
+  ],
+  "venue": "CHAI/FCR@KI 2025",
+  "link": ""
+ },
+ {
+  "title": "A 3D Multi-agent Simulation Architecture for Passenger Flow Optimisation in Mobility Hubs",
+  "year": 2025,
+  "authors": [
+   "Edgar Baake",
+   "Christian Hyttrek",
+   "Patrick Pfau",
+   "Aliyu Tanko Ali",
+   "Tobias Groth",
+   "Mohammad Khodaygani",
+   "Stefan Fischer"
+  ],
+  "venue": "EUMAS 2025",
+  "link": ""
+ },
+ {
+  "title": "Formal Model of Energy System Using Attack Trees",
+  "year": 2025,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Damas Gruska",
+   "Martin Leucker"
+  ],
+  "venue": "IEEE EUROCON 2025",
+  "link": ""
+ },
+ {
+  "title": "Simulation-based Analysis of Car-sharing Electrification in Schleswig-Holstein, Germany",
+  "year": 2024,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Andreas Schuldei",
+   "Martin Sachenbacher",
+   "Martin Leucker"
+  ],
+  "venue": "ACM SIGCAS/SIGCHI COMPASS 2024",
+  "link": ""
+ },
+ {
+  "title": "Analysis of Attack Time and Costs in Attack Trees via SMT Resolution",
+  "year": 2024,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Damas Gruska",
+   "Karam Kharraz",
+   "Martin Leucker"
+  ],
+  "venue": "FNDS 2024",
+  "link": ""
+ },
+ {
+  "title": "Multi-agent Simulation of Intelligent Energy Regulation in Vehicle-to-Grid",
+  "year": 2023,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Tim Schrills",
+   "Andreas Schuldei",
+   "Leonard Stellbrink",
+   "André Calero Valdez",
+   "Martin Leucker",
+   "Thomas Franke"
+  ],
+  "venue": "MABS 2023",
+  "link": ""
+ },
+ {
+  "title": "A Comparative Analysis of Multi-agent Simulation Platforms for Energy and Mobility Management",
+  "year": 2023,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Martin Leucker",
+   "Andreas Schuldei",
+   "Leonard Stellbrink",
+   "Martin Sachenbacher"
+  ],
+  "venue": "EUMAS 2023",
+  "link": ""
+ },
+ {
+  "title": "A Digital Twin for Coupling Mobility and Energy Optimization: The ReNuBiL Living Lab",
+  "year": 2023,
+  "authors": [
+   "Daniel Thoma",
+   "Martin Sachenbacher",
+   "Martin Leucker",
+   "Aliyu Tanko Ali"
+  ],
+  "venue": "FMDT@FM 2023",
+  "link": ""
+ },
+ {
+  "title": "Dynamic Attack Trees Methodology",
+  "year": 2022,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Damas Gruska"
+  ],
+  "venue": "IRTM 2022",
+  "link": ""
+ },
+ {
+  "title": "States of Attack Under Incomplete Information",
+  "year": 2022,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Damas Gruska"
+  ],
+  "venue": "IEEE CCWC 2022",
+  "link": ""
+ },
+ {
+  "title": "Simplified Timed Attack Trees",
+  "year": 2021,
+  "authors": [
+   "Aliyu Tanko Ali"
+  ],
+  "venue": "RCIS 2021",
+  "link": ""
+ },
+ {
+  "title": "Dynamic Attack Trees",
+  "year": 2021,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Damas P. Gruska"
+  ],
+  "venue": "OVERLAY@GandALF 2021",
+  "link": ""
+ },
+ {
+  "title": "Attack Trees with Time Constraints",
+  "year": 2021,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Damas P. Gruska"
+  ],
+  "venue": "CS&P 2021",
+  "link": ""
+ },
+ {
+  "title": "Attack Protection Tree",
+  "year": 2019,
+  "authors": [
+   "Aliyu Tanko Ali",
+   "Damas P. Gruska"
+  ],
+  "venue": "CS&P 2019",
+  "link": ""
+ }
+]
