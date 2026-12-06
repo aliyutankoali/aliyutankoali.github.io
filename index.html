@@ -142,7 +142,6 @@ async function loadPubs() {
   const all = document.getElementById('tab-publications');
   const home = document.getElementById('tab-home');
   const recent = document.createElement('div');
-  recent.innerHTML = '<h3>Recent publications</h3><p class="note">Loading from DBLP…</p>';
   const news = [...home.querySelectorAll('h3')].find(h => /news/i.test(h.textContent));
   news ? news.before(recent) : home.appendChild(recent);
   const list = document.createElement('div');
