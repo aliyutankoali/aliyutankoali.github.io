@@ -54,7 +54,7 @@ nav button[aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac)}
       <ul class="links">
         <li><a href="mailto:aliyutnk@gmail.com">aliyutnk@gmail.com</a></li>
         <li><a href="https://dblp.org/pid/260/5694.html" target="_blank" rel="noopener">DBLP</a></li>
-        <!-- <li><a href="https://scholar.google.com/citations?user=YOUR_ID" target="_blank" rel="noopener">Google Scholar</a></li> -->
+        <li><a href="https://scholar.google.com/citations?user=p_cA6t0AAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
       </ul>
     </div>
   </aside>
@@ -148,19 +148,28 @@ async function loadPubs() {
   const list = document.createElement('div');
   all.appendChild(list);
   try {
-    const res = await fetch(`https://dblp.org/pid/${DBLP_PID}.xml`);
+    let pubs = null;
+    try { const r = await fetch('publications.json?v=' + Date.now()); if (r.ok) pubs = await r.json(); } catch (e) {}
+    if (!pubs || !pubs.length) {   // no publications.json yet: fall back to live DBLP
+    const res = await fetch(`https://dblp.org/search/publ/api?q=${encodeURIComponent('author:' + ME.replace(/ /g, '_') + ':')}&format=json&h=1000`);
     if (!res.ok) throw new Error(res.status);
-    const xml = new DOMParser().parseFromString(await res.text(), 'text/xml');
-    const pubs = [...xml.querySelectorAll('r > *')].map(n => {
-      const g = t => n.querySelector(t)?.textContent.replace(/\.$/, '') || '';
-      const venue = g('booktitle') || g('journal') || 'Publication';
+    const data = await res.json();
+    let hits = (data.result?.hits?.hit || []).map(h => h.info);
+    const arr = x => x == null ? [] : Array.isArray(x) ? x : [x];
+    // keep only entries whose author record carries our DBLP id (avoids namesakes)
+    const mine = hits.filter(i => arr(i.authors?.author).some(a => a['@pid'] === DBLP_PID));
+    if (mine.length) hits = mine;
+    pubs = hits.map(i => {
+      const venue = arr(i.venue).join(', ') || 'Publication';
       return {
-        title: g('title'), year: +g('year'),
-        authors: [...n.querySelectorAll('author')].map(a => a.textContent.replace(/\s\d{4}$/, '')),
+        title: (i.title || '').replace(/\.$/, ''), year: +i.year,
+        authors: arr(i.authors?.author).map(a => (a.text || a).replace(/\s\d{4}$/, '')),
         venue: venue === 'CoRR' ? 'arXiv preprint' : venue,
-        link: n.querySelector('ee')?.textContent || ''
+        link: i.ee || i.url || ''
       };
     }).filter(p => p.title).sort((a, b) => b.year - a.year);
+    }
+    if (!pubs.length) throw new Error('empty');
 
     recent.innerHTML = '<h3>Recent publications</h3>' + pubs.slice(0, RECENT_COUNT).map(pubHTML).join('')
       + '<p><a href="#publications">All publications</a></p>';
@@ -170,7 +179,7 @@ async function loadPubs() {
       if (p.year !== year) { year = p.year; html += `<h3 class="yr">${year}</h3>`; }
       html += pubHTML(p);
     });
-    list.innerHTML = html + `<p class="note">Updated automatically from <a href="https://dblp.org/pid/${DBLP_PID}.html" target="_blank" rel="noopener">DBLP</a>.</p>`;
+    list.innerHTML = html + `<p class="note">Updated automatically from Google Scholar and <a href="https://dblp.org/pid/${DBLP_PID}.html" target="_blank" rel="noopener">DBLP</a>.</p>`;
   } catch (e) {
     const msg = `<p class="note">The publication list could not be loaded. See <a href="https://dblp.org/pid/${DBLP_PID}.html" target="_blank" rel="noopener">DBLP</a>.</p>`;
     recent.innerHTML = '<h3>Recent publications</h3>' + msg;
