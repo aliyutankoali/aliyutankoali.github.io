@@ -6,6 +6,7 @@ I received my PhD in Computer Science from Comenius University in Bratislava in 
 
 ### News
 
+- **Dec 2026** — New paper titled "Runtime Monitors for Human Oversight of High-Risk AI-Based Medical Devices" was presented at *MASO'26 workshop* in Japan.
 - **Nov 2026** — Teaching the master's course *Aktuelle Themen SSE* (CS4212) in the winter semester 2026/27.
 - **2026** — Started work on the project AnoMed-II (anonymisation solutions for medical applications).
 - **2026** — New papers on accelerating multi-agent simulations via abstraction (PAAMS) and on car-sharing electrification in Schleswig-Holstein (Automation).
